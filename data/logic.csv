@@ -1,0 +1,21 @@
+id,category,expression,propositions,expected_english,notes
+L01,negation,¬P,"{""P"": ""the door is open""}","The door is not open.",Basic negation
+L02,conjunction,P ∧ Q,"{""P"": ""the sun is shining"", ""Q"": ""the sky is clear""}","The sun is shining and the sky is clear.",Basic conjunction
+L03,disjunction,P ∨ Q,"{""P"": ""the train is late"", ""Q"": ""the bus is cancelled""}","The train is late or the bus is cancelled.",Inclusive disjunction
+L04,implication,P → Q,"{""P"": ""the temperature drops below zero"", ""Q"": ""water freezes""}","If the temperature drops below zero, then water freezes.",Basic implication
+L05,biconditional,P ↔ Q,"{""P"": ""the switch is on"", ""Q"": ""the light is glowing""}","The switch is on if and only if the light is glowing.",Basic biconditional
+L06,negated_compound,¬(P ∧ Q),"{""P"": ""the printer has paper"", ""Q"": ""the printer has ink""}","It is not the case that both the printer has paper and the printer has ink.",Negated conjunction
+L07,negated_compound,¬(P ∨ Q),"{""P"": ""the store is open"", ""Q"": ""the café is open""}","Neither the store is open nor the café is open.",Negated disjunction (neither...nor)
+L08,neither_nor,¬P ∧ ¬Q,"{""P"": ""it is snowing"", ""Q"": ""it is sleeting""}","It is not snowing and it is not sleeting.",Conjunction of negations
+L09,implication,¬P → Q,"{""P"": ""you submit the form"", ""Q"": ""your request is ignored""}","If you do not submit the form, then your request is ignored.",Negated antecedent (also equivalent to Q unless P)
+L10,implication,P → ¬Q,"{""P"": ""the file is locked"", ""Q"": ""you can edit the file""}","If the file is locked, then you cannot edit the file.",Negated consequent
+L11,exclusive_or,(P ∨ Q) ∧ ¬(P ∧ Q),"{""P"": ""you choose the red path"", ""Q"": ""you choose the blue path""}","Either you choose the red path or you choose the blue path, but not both.",Exclusive or expression
+L12,nested,(P ∧ Q) → R,"{""P"": ""the key is inserted"", ""Q"": ""the engine is healthy"", ""R"": ""the car starts""}","If the key is inserted and the engine is healthy, then the car starts.",Conjunction in antecedent
+L13,nested,(P ∨ Q) → R,"{""P"": ""the sensor fails"", ""Q"": ""the wire is cut"", ""R"": ""the alarm triggers""}","If the sensor fails or the wire is cut, then the alarm triggers.",Disjunction in antecedent
+L14,nested,P → (Q ∧ R),"{""P"": ""you win the race"", ""Q"": ""you receive a medal"", ""R"": ""you qualify for the finals""}","If you win the race, then you receive a medal and you qualify for the finals.",Conjunction in consequent
+L15,nested,P → (Q ∨ R),"{""P"": ""the server crashes"", ""Q"": ""the admin is notified"", ""R"": ""the backup node takes over""}","If the server crashes, then the admin is notified or the backup node takes over.",Disjunction in consequent
+L16,nested,P → (Q → R),"{""P"": ""it is a weekday"", ""Q"": ""the manager is present"", ""R"": ""the office is open""}","If it is a weekday, then if the manager is present, the office is open.",Right-associative nested implication
+L17,nested,(P → Q) → R,"{""P"": ""it rains"", ""Q"": ""the game is postponed"", ""R"": ""fans receive a refund""}","If it is the case that if it rains then the game is postponed, then fans receive a refund.",Left-nested implication
+L18,nested,P ∨ (Q ∧ R),"{""P"": ""the meeting is online"", ""Q"": ""the projector works"", ""R"": ""the room is booked""}","The meeting is online, or both the projector works and the room is booked.",Precedence of ∧ over ∨
+L19,nested,(P ∨ Q) ∧ R,"{""P"": ""you pay by card"", ""Q"": ""you pay by cash"", ""R"": ""you get a receipt""}","Either you pay by card or you pay by cash, and you get a receipt.",Explicit brackets overriding ∧ precedence
+L20,nested,(P ∧ ¬Q) ↔ R,"{""P"": ""the user is authenticated"", ""Q"": ""the account is suspended"", ""R"": ""access is granted""}","The user is authenticated and the account is not suspended if and only if access is granted.",Nested biconditional with negation
