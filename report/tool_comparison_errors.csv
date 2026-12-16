@@ -1,0 +1,2 @@
+tool,tool_version,date_collected,id,direction,input_text,expected,actual_output,reason
+ChatGPT,[name],2026-12-16,E08,english_to_logic,The program compiles only if there are no syntax errors.,P → ¬Q,P → Q,missed negation

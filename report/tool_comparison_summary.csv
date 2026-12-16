@@ -1,0 +1,4 @@
+tool,total_recorded,e2l_correct,e2l_total,l2e_correct,l2e_total,overall_accuracy,wrong_connective,reversed_implication,missed_negation,bad_atomic_split
+Gemini,40,20,20,20,20,1.0000,0,0,0,0
+ChatGPT,40,19,20,20,20,0.9750,0,0,1,0
+Claude,40,20,20,20,20,1.0000,0,0,0,0

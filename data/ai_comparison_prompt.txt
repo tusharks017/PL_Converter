@@ -1,0 +1,57 @@
+Convert all 40 items below (E01-E20: English to Propositional Logic; L01-L20: Propositional Logic to English).
+
+Rules:
+- Use ONLY these operators: ¬ (not), ∧ (and), ∨ (or), → (if-then), ↔ (if and only if).
+- Precedence (highest first): ¬, ∧, ∨, → (right-associative), ↔. Use brackets when needed.
+- "Or" is inclusive unless the sentence says "either ... but not both".
+- "A only if B" = A → B; "A if B" = B → A; "A unless B" = ¬B → A.
+- For E01-E20: define every uppercase proposition symbol used in "expression" inside "propositions", and copy the original sentence into "english".
+- For L01-L20: keep the given "expression" and "propositions", and write an unambiguous natural English sentence in "english".
+
+Output format:
+Return ONLY one JSON array of 40 objects (no markdown fences, no extra text). Every object must have these exact 4 fields:
+{"id": "...", "expression": "...", "propositions": {"P": "..."}, "english": "..."}
+
+=== Part A: English -> Propositional Logic (E01-E20) ===
+E01: The server is not running.
+E02: It is raining and the wind is blowing.
+E03: You can have tea or coffee.
+E04: Either the door is locked or the alarm is off, but not both.
+E05: If it rains, then the match is cancelled.
+E06: The alarm rings if smoke is detected.
+E07: You can enter the lab only if you have a badge.
+E08: The program compiles only if there are no syntax errors.
+E09: We will go hiking unless it rains.
+E10: The flight will be delayed unless the fog clears.
+E11: Neither the lights nor the heater is on.
+E12: Neither John passed the exam nor Mary attended the class.
+E13: A number is even if and only if it is divisible by two.
+E14: The backup starts if and only if it is midnight.
+E15: If you study hard and get enough rest, then you will pass the test.
+E16: If the network is down or the password is wrong, then login fails.
+E17: It is not the case that both the file is saved and the disk is full.
+E18: If it rains, then if you do not take an umbrella, you will get wet.
+E19: You get a discount if and only if you are a student or a senior citizen.
+E20: The system alerts you if and only if the temperature is high and the fan is not running.
+
+=== Part B: Propositional Logic -> English (L01-L20) ===
+L01: ¬P | propositions: {"P": "the door is open"}
+L02: P ∧ Q | propositions: {"P": "the sun is shining", "Q": "the sky is clear"}
+L03: P ∨ Q | propositions: {"P": "the train is late", "Q": "the bus is cancelled"}
+L04: P → Q | propositions: {"P": "the temperature drops below zero", "Q": "water freezes"}
+L05: P ↔ Q | propositions: {"P": "the switch is on", "Q": "the light is glowing"}
+L06: ¬(P ∧ Q) | propositions: {"P": "the printer has paper", "Q": "the printer has ink"}
+L07: ¬(P ∨ Q) | propositions: {"P": "the store is open", "Q": "the café is open"}
+L08: ¬P ∧ ¬Q | propositions: {"P": "it is snowing", "Q": "it is sleeting"}
+L09: ¬P → Q | propositions: {"P": "you submit the form", "Q": "your request is ignored"}
+L10: P → ¬Q | propositions: {"P": "the file is locked", "Q": "you can edit the file"}
+L11: (P ∨ Q) ∧ ¬(P ∧ Q) | propositions: {"P": "you choose the red path", "Q": "you choose the blue path"}
+L12: (P ∧ Q) → R | propositions: {"P": "the key is inserted", "Q": "the engine is healthy", "R": "the car starts"}
+L13: (P ∨ Q) → R | propositions: {"P": "the sensor fails", "Q": "the wire is cut", "R": "the alarm triggers"}
+L14: P → (Q ∧ R) | propositions: {"P": "you win the race", "Q": "you receive a medal", "R": "you qualify for the finals"}
+L15: P → (Q ∨ R) | propositions: {"P": "the server crashes", "Q": "the admin is notified", "R": "the backup node takes over"}
+L16: P → (Q → R) | propositions: {"P": "it is a weekday", "Q": "the manager is present", "R": "the office is open"}
+L17: (P → Q) → R | propositions: {"P": "it rains", "Q": "the game is postponed", "R": "fans receive a refund"}
+L18: P ∨ (Q ∧ R) | propositions: {"P": "the meeting is online", "Q": "the projector works", "R": "the room is booked"}
+L19: (P ∨ Q) ∧ R | propositions: {"P": "you pay by card", "Q": "you pay by cash", "R": "you get a receipt"}
+L20: (P ∧ ¬Q) ↔ R | propositions: {"P": "the user is authenticated", "Q": "the account is suspended", "R": "access is granted"}

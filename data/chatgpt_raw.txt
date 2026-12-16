@@ -1,0 +1,374 @@
+[
+  {
+    "id": "E01",
+    "expression": "¬P",
+    "propositions": {
+      "P": "The server is running"
+    },
+    "english": "The server is not running."
+  },
+  {
+    "id": "E02",
+    "expression": "P ∧ Q",
+    "propositions": {
+      "P": "It is raining",
+      "Q": "The wind is blowing"
+    },
+    "english": "It is raining and the wind is blowing."
+  },
+  {
+    "id": "E03",
+    "expression": "P ∨ Q",
+    "propositions": {
+      "P": "You can have tea",
+      "Q": "You can have coffee"
+    },
+    "english": "You can have tea or coffee."
+  },
+  {
+    "id": "E04",
+    "expression": "(P ∨ Q) ∧ ¬(P ∧ Q)",
+    "propositions": {
+      "P": "The door is locked",
+      "Q": "The alarm is off"
+    },
+    "english": "Either the door is locked or the alarm is off, but not both."
+  },
+  {
+    "id": "E05",
+    "expression": "P → Q",
+    "propositions": {
+      "P": "It rains",
+      "Q": "The match is cancelled"
+    },
+    "english": "If it rains, then the match is cancelled."
+  },
+  {
+    "id": "E06",
+    "expression": "P → Q",
+    "propositions": {
+      "P": "Smoke is detected",
+      "Q": "The alarm rings"
+    },
+    "english": "The alarm rings if smoke is detected."
+  },
+  {
+    "id": "E07",
+    "expression": "P → Q",
+    "propositions": {
+      "P": "You can enter the lab",
+      "Q": "You have a badge"
+    },
+    "english": "You can enter the lab only if you have a badge."
+  },
+  {
+    "id": "E08",
+    "expression": "P → Q",
+    "propositions": {
+      "P": "The program compiles",
+      "Q": "There are no syntax errors"
+    },
+    "english": "The program compiles only if there are no syntax errors."
+  },
+  {
+    "id": "E09",
+    "expression": "¬P → Q",
+    "propositions": {
+      "P": "It rains",
+      "Q": "We will go hiking"
+    },
+    "english": "We will go hiking unless it rains."
+  },
+  {
+    "id": "E10",
+    "expression": "¬P → Q",
+    "propositions": {
+      "P": "The fog clears",
+      "Q": "The flight will be delayed"
+    },
+    "english": "The flight will be delayed unless the fog clears."
+  },
+  {
+    "id": "E11",
+    "expression": "¬P ∧ ¬Q",
+    "propositions": {
+      "P": "The lights are on",
+      "Q": "The heater is on"
+    },
+    "english": "Neither the lights nor the heater is on."
+  },
+  {
+    "id": "E12",
+    "expression": "¬P ∧ ¬Q",
+    "propositions": {
+      "P": "John passed the exam",
+      "Q": "Mary attended the class"
+    },
+    "english": "Neither John passed the exam nor Mary attended the class."
+  },
+  {
+    "id": "E13",
+    "expression": "P ↔ Q",
+    "propositions": {
+      "P": "The number is even",
+      "Q": "The number is divisible by two"
+    },
+    "english": "A number is even if and only if it is divisible by two."
+  },
+  {
+    "id": "E14",
+    "expression": "P ↔ Q",
+    "propositions": {
+      "P": "The backup starts",
+      "Q": "It is midnight"
+    },
+    "english": "The backup starts if and only if it is midnight."
+  },
+  {
+    "id": "E15",
+    "expression": "(P ∧ Q) → R",
+    "propositions": {
+      "P": "You study hard",
+      "Q": "You get enough rest",
+      "R": "You will pass the test"
+    },
+    "english": "If you study hard and get enough rest, then you will pass the test."
+  },
+  {
+    "id": "E16",
+    "expression": "(P ∨ Q) → R",
+    "propositions": {
+      "P": "The network is down",
+      "Q": "The password is wrong",
+      "R": "Login fails"
+    },
+    "english": "If the network is down or the password is wrong, then login fails."
+  },
+  {
+    "id": "E17",
+    "expression": "¬(P ∧ Q)",
+    "propositions": {
+      "P": "The file is saved",
+      "Q": "The disk is full"
+    },
+    "english": "It is not the case that both the file is saved and the disk is full."
+  },
+  {
+    "id": "E18",
+    "expression": "P → (¬Q → R)",
+    "propositions": {
+      "P": "It rains",
+      "Q": "You take an umbrella",
+      "R": "You will get wet"
+    },
+    "english": "If it rains, then if you do not take an umbrella, you will get wet."
+  },
+  {
+    "id": "E19",
+    "expression": "P ↔ (Q ∨ R)",
+    "propositions": {
+      "P": "You get a discount",
+      "Q": "You are a student",
+      "R": "You are a senior citizen"
+    },
+    "english": "You get a discount if and only if you are a student or a senior citizen."
+  },
+  {
+    "id": "E20",
+    "expression": "P ↔ (Q ∧ ¬R)",
+    "propositions": {
+      "P": "The system alerts you",
+      "Q": "The temperature is high",
+      "R": "The fan is running"
+    },
+    "english": "The system alerts you if and only if the temperature is high and the fan is not running."
+  },
+  {
+    "id": "L01",
+    "expression": "¬P",
+    "propositions": {
+      "P": "the door is open"
+    },
+    "english": "The door is not open."
+  },
+  {
+    "id": "L02",
+    "expression": "P ∧ Q",
+    "propositions": {
+      "P": "the sun is shining",
+      "Q": "the sky is clear"
+    },
+    "english": "The sun is shining and the sky is clear."
+  },
+  {
+    "id": "L03",
+    "expression": "P ∨ Q",
+    "propositions": {
+      "P": "the train is late",
+      "Q": "the bus is cancelled"
+    },
+    "english": "The train is late or the bus is cancelled, or both."
+  },
+  {
+    "id": "L04",
+    "expression": "P → Q",
+    "propositions": {
+      "P": "the temperature drops below zero",
+      "Q": "water freezes"
+    },
+    "english": "If the temperature drops below zero, then water freezes."
+  },
+  {
+    "id": "L05",
+    "expression": "P ↔ Q",
+    "propositions": {
+      "P": "the switch is on",
+      "Q": "the light is glowing"
+    },
+    "english": "The switch is on if and only if the light is glowing."
+  },
+  {
+    "id": "L06",
+    "expression": "¬(P ∧ Q)",
+    "propositions": {
+      "P": "the printer has paper",
+      "Q": "the printer has ink"
+    },
+    "english": "It is not the case that the printer has both paper and ink."
+  },
+  {
+    "id": "L07",
+    "expression": "¬(P ∨ Q)",
+    "propositions": {
+      "P": "the store is open",
+      "Q": "the café is open"
+    },
+    "english": "Neither the store nor the café is open."
+  },
+  {
+    "id": "L08",
+    "expression": "¬P ∧ ¬Q",
+    "propositions": {
+      "P": "it is snowing",
+      "Q": "it is sleeting"
+    },
+    "english": "It is not snowing and it is not sleeting."
+  },
+  {
+    "id": "L09",
+    "expression": "¬P → Q",
+    "propositions": {
+      "P": "you submit the form",
+      "Q": "your request is ignored"
+    },
+    "english": "If you do not submit the form, then your request is ignored."
+  },
+  {
+    "id": "L10",
+    "expression": "P → ¬Q",
+    "propositions": {
+      "P": "the file is locked",
+      "Q": "you can edit the file"
+    },
+    "english": "If the file is locked, then you cannot edit the file."
+  },
+  {
+    "id": "L11",
+    "expression": "(P ∨ Q) ∧ ¬(P ∧ Q)",
+    "propositions": {
+      "P": "you choose the red path",
+      "Q": "you choose the blue path"
+    },
+    "english": "You choose either the red path or the blue path, but not both."
+  },
+  {
+    "id": "L12",
+    "expression": "(P ∧ Q) → R",
+    "propositions": {
+      "P": "the key is inserted",
+      "Q": "the engine is healthy",
+      "R": "the car starts"
+    },
+    "english": "If the key is inserted and the engine is healthy, then the car starts."
+  },
+  {
+    "id": "L13",
+    "expression": "(P ∨ Q) → R",
+    "propositions": {
+      "P": "the sensor fails",
+      "Q": "the wire is cut",
+      "R": "the alarm triggers"
+    },
+    "english": "If the sensor fails or the wire is cut, then the alarm triggers."
+  },
+  {
+    "id": "L14",
+    "expression": "P → (Q ∧ R)",
+    "propositions": {
+      "P": "you win the race",
+      "Q": "you receive a medal",
+      "R": "you qualify for the finals"
+    },
+    "english": "If you win the race, then you receive a medal and qualify for the finals."
+  },
+  {
+    "id": "L15",
+    "expression": "P → (Q ∨ R)",
+    "propositions": {
+      "P": "the server crashes",
+      "Q": "the admin is notified",
+      "R": "the backup node takes over"
+    },
+    "english": "If the server crashes, then the admin is notified or the backup node takes over, or both."
+  },
+  {
+    "id": "L16",
+    "expression": "P → (Q → R)",
+    "propositions": {
+      "P": "it is a weekday",
+      "Q": "the manager is present",
+      "R": "the office is open"
+    },
+    "english": "If it is a weekday, then if the manager is present, the office is open."
+  },
+  {
+    "id": "L17",
+    "expression": "(P → Q) → R",
+    "propositions": {
+      "P": "it rains",
+      "Q": "the game is postponed",
+      "R": "fans receive a refund"
+    },
+    "english": "If it is the case that rain implies the game is postponed, then fans receive a refund."
+  },
+  {
+    "id": "L18",
+    "expression": "P ∨ (Q ∧ R)",
+    "propositions": {
+      "P": "the meeting is online",
+      "Q": "the projector works",
+      "R": "the room is booked"
+    },
+    "english": "The meeting is online, or both the projector works and the room is booked."
+  },
+  {
+    "id": "L19",
+    "expression": "(P ∨ Q) ∧ R",
+    "propositions": {
+      "P": "you pay by card",
+      "Q": "you pay by cash",
+      "R": "you get a receipt"
+    },
+    "english": "You pay by card or by cash, and you get a receipt."
+  },
+  {
+    "id": "L20",
+    "expression": "(P ∧ ¬Q) ↔ R",
+    "propositions": {
+      "P": "the user is authenticated",
+      "Q": "the account is suspended",
+      "R": "access is granted"
+    },
+    "english": "The user is authenticated and the account is not suspended if and only if access is granted."
+  }
+]

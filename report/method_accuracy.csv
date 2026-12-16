@@ -1,0 +1,3 @@
+method,total,correct,unsupported,accuracy,wrong_connective,reversed_implication,missed_negation,bad_atomic_split
+rule_based,20,20,0,1.0000,0,0,0,0
+gemini,20,20,0,1.0000,0,0,0,0
