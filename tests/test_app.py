@@ -20,7 +20,7 @@ def test_app_renders_both_tabs_and_english_to_logic_rule_based():
 
 def test_app_english_to_logic_unsupported_shows_friendly_warning():
     at = AppTest.from_file(APP_PATH, default_timeout=10).run()
-    at.text_input(key="e2l_input").set_value("All students passed the exam.").run()
+    at.text_input(key="e2l_input").set_value("Is the server running?").run()
     at.button(key="e2l_submit").click().run()
     assert not at.exception
     assert len(at.warning) >= 1

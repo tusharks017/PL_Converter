@@ -17,14 +17,6 @@ _LOWERCASE_STARTERS = {
     "his", "her", "their", "its",
 }
 
-# Non-propositional quantifiers, causal/temporal connectors, and modals.
-_UNSUPPORTED_PATTERN = re.compile(
-    r"\b(all|every|everyone|everybody|everything|some|someone|somebody|something|"
-    r"because|since|although|though|while|whereas|after|before|whenever|"
-    r"maybe|perhaps|might|probably)\b",
-    re.IGNORECASE,
-)
-
 # Inline negation replacements applied inside an atomic clause: (pattern, replacement).
 _ATOMIC_NEGATIONS: tuple[tuple[re.Pattern[str], str], ...] = (
     (re.compile(r"\bthere\s+(is|are)\s+no\s+", re.IGNORECASE), r"there \1 "),
@@ -292,9 +284,6 @@ def english_to_logic(sentence: str) -> ConversionResult:
 
     cleaned = _clean_sentence(sentence)
     if not cleaned or cleaned.endswith("?") or ";" in cleaned or '"' in cleaned:
-        return make_result(sentence, {}, "unsupported", "rule_based")
-
-    if _UNSUPPORTED_PATTERN.search(cleaned):
         return make_result(sentence, {}, "unsupported", "rule_based")
 
     table = _PropTable()

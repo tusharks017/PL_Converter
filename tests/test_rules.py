@@ -193,6 +193,21 @@ class TestTwoOperatorAndNestedSentences:
         }
 
 
+class TestQuantifierAndGeneralStatements:
+    @pytest.mark.parametrize(
+        "sentence",
+        [
+            "some students are lazy",
+            "All students passed the exam.",
+            "Every dog barks.",
+            "The ground is wet because it rained.",
+        ],
+    )
+    def test_general_statements_convert_as_propositions(self, sentence):
+        res = _assert_valid_conversion(sentence, "P")
+        assert len(res["propositions"]) == 1
+
+
 class TestUnsupportedCases:
     @pytest.mark.parametrize(
         "sentence",
@@ -200,11 +215,6 @@ class TestUnsupportedCases:
             "",
             "   ",
             "Is the server running?",
-            "All students passed the exam.",
-            "Every dog barks.",
-            "Some birds can fly.",
-            "The ground is wet because it rained.",
-            "She left after the movie ended.",
             "The server crashes and the lights flicker or the alarm rings.",
             "If it rains we stay inside.",
             "Unless it rains we stay inside.",

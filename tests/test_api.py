@@ -31,7 +31,7 @@ def test_api_english_to_logic_rule_based_and_unsupported():
 
     status, unsup = handle_api_request(
         "/api/english-to-logic",
-        {"sentence": "Some students are intelligent.", "method": "rule_based"},
+        {"sentence": "Is the server running?", "method": "rule_based"},
     )
     assert status == 200
     assert unsup["unsupported"] is True
