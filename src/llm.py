@@ -12,7 +12,9 @@ from google.genai import errors, types
 from src.logic import LogicSyntaxError, format_expr, get_variables, parse
 from src.result import ConversionResult, make_result, validate_result
 
-DEFAULT_MODEL = "gemini-4-hydrogen"
+DEFAULT_MODEL = "gemini-3.5-flash-lite"
+FALLBACK_MODELS = ("gemini-3.5-flash-lite", "gemini-3.5-flash", "gemini-3.1-flash-lite")
+_CLIENT_CACHE: dict[str, genai.Client] = {}
 
 _PROMPT_TEMPLATE = """Convert the following English sentence into propositional logic.
 Return ONLY a single valid JSON object with no markdown fences and no extra text.
@@ -48,17 +50,19 @@ def get_model_name() -> str:
 
 
 def get_client() -> genai.Client:
-    """Create a Gemini API client using GEMINI_API_KEY from environment / .env."""
+    """Create or reuse a Gemini API client using GEMINI_API_KEY from environment / .env."""
     load_dotenv()
     api_key = os.getenv("GEMINI_API_KEY", "").strip()
     if not api_key or api_key == "your_gemini_api_key_here":
         raise GeminiError(
             "GEMINI_API_KEY is missing. Copy .env.example to .env and set your API key."
         )
-    return genai.Client(
-        api_key=api_key,
-        http_options=types.HttpOptions(timeout=60000),
-    )
+    if api_key not in _CLIENT_CACHE:
+        _CLIENT_CACHE[api_key] = genai.Client(
+            api_key=api_key,
+            http_options=types.HttpOptions(timeout=25000),
+        )
+    return _CLIENT_CACHE[api_key]
 
 
 def _extract_json_text(raw_text: str) -> str:
@@ -108,7 +112,7 @@ def _parse_and_validate_response(raw_text: str, original_sentence: str) -> Conve
     return candidate
 
 
-def _call_gemini(client: Any, model: str, prompt: str) -> str:
+def _invoke_model(client: Any, model: str, prompt: str) -> str:
     config_kwargs: dict[str, Any] = {
         "response_mime_type": "application/json",
         "temperature": 0.0,
@@ -117,33 +121,46 @@ def _call_gemini(client: Any, model: str, prompt: str) -> str:
         config_kwargs["thinking_config"] = types.ThinkingConfig(
             thinking_level=types.ThinkingLevel.LOW
         )
-    try:
-        response = client.models.generate_content(
-            model=model,
-            contents=prompt,
-            config=types.GenerateContentConfig(**config_kwargs),
-        )
-    except errors.APIError as exc:
-        msg = str(exc)
-        code = getattr(exc, "code", None)
-        if code == 429 or "RESOURCE_EXHAUSTED" in msg or "rate" in msg.lower() or "quota" in msg.lower():
-            raise GeminiError("Gemini API rate limit exceeded. Please wait and try again.") from exc
-        if code in (401, 403) or "API_KEY_INVALID" in msg or "permission" in msg.lower():
-            raise GeminiError("Gemini API key is invalid or unauthorized.") from exc
-        raise GeminiError(f"Gemini API error: {msg}") from exc
-    except (OSError, TimeoutError, ConnectionError) as exc:
-        raise GeminiError(
-            "Network error while contacting Gemini API. Check your internet connection."
-        ) from exc
-    except Exception as exc:
-        raise GeminiError(
-            f"Network or client error while contacting Gemini API: {exc}"
-        ) from exc
-
+    response = client.models.generate_content(
+        model=model,
+        contents=prompt,
+        config=types.GenerateContentConfig(**config_kwargs),
+    )
     text = getattr(response, "text", None)
     if not text or not isinstance(text, str):
         raise ValueError("Gemini returned an empty response.")
     return text
+
+
+def _call_gemini(client: Any, model: str, prompt: str) -> str:
+    candidates = [model] + [m for m in FALLBACK_MODELS if m != model]
+    for idx, candidate_model in enumerate(candidates):
+        try:
+            return _invoke_model(client, candidate_model, prompt)
+        except errors.APIError as exc:
+            msg = str(exc)
+            code = getattr(exc, "code", None)
+            is_transient = code in (503, 504) or "UNAVAILABLE" in msg or "DEADLINE_EXCEEDED" in msg
+            if is_transient and idx < len(candidates) - 1:
+                continue
+            if is_transient:
+                raise GeminiError(
+                    "Gemini is temporarily busy (503). Please try again in a few seconds, or use Rule-based mode."
+                ) from exc
+            if code == 429 or "RESOURCE_EXHAUSTED" in msg or "rate" in msg.lower() or "quota" in msg.lower():
+                raise GeminiError("Gemini API rate limit exceeded. Please wait and try again.") from exc
+            if code in (401, 403) or "API_KEY_INVALID" in msg or "permission" in msg.lower():
+                raise GeminiError("Gemini API key is invalid or unauthorized.") from exc
+            raise GeminiError(f"Gemini API error: {msg}") from exc
+        except (OSError, TimeoutError, ConnectionError) as exc:
+            raise GeminiError(
+                "Network error while contacting Gemini API. Check your internet connection."
+            ) from exc
+        except Exception as exc:
+            raise GeminiError(
+                f"Network or client error while contacting Gemini API: {exc}"
+            ) from exc
+    raise GeminiError("Gemini is temporarily unavailable.")
 
 
 def english_to_logic_gemini(

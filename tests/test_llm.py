@@ -111,3 +111,20 @@ def test_get_model_name_reads_env(monkeypatch):
 def test_empty_sentence_raises():
     with pytest.raises(ValueError, match="empty"):
         english_to_logic_gemini("   ", client=_FakeClient([]), model="gemini-4-hydrogen")
+
+
+def test_503_falls_back_to_next_gemini_model():
+    err_503 = errors.APIError(503, {"error": {"message": "UNAVAILABLE"}}, None)
+    ok_payload = json.dumps(
+        {
+            "english": "It rains.",
+            "propositions": {"P": "it rains"},
+            "expression": "P",
+            "method": "gemini",
+        }
+    )
+    client = _FakeClient([err_503, ok_payload])
+    res = english_to_logic_gemini("It rains.", client=client, model="gemini-3.5-flash-lite")
+    assert res["expression"] == "P"
+    assert len(client.models.calls) == 2
+    assert client.models.calls[1]["model"] == "gemini-3.5-flash"
