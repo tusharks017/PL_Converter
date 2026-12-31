@@ -1,6 +1,11 @@
 """Tests for Vercel serverless API handler (api/index.py)."""
 
-from api.index import handle_api_request
+from api.index import _resolve_route, handle_api_request
+
+
+def test_resolve_route_supports_vercel_rewrite_query():
+    assert _resolve_route("/api/index.py?route=/api/english-to-logic") == "/api/english-to-logic"
+    assert _resolve_route("/api/variables") == "/api/variables"
 
 
 def test_api_variables_endpoint():

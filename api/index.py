@@ -4,6 +4,7 @@ import json
 import sys
 from http.server import BaseHTTPRequestHandler
 from pathlib import Path
+from urllib.parse import parse_qs, urlparse
 
 _ROOT = Path(__file__).resolve().parent.parent
 if str(_ROOT) not in sys.path:
@@ -96,6 +97,14 @@ def handle_api_request(path: str, payload: dict) -> tuple[int, dict]:
     return 404, {"error": f"Unknown endpoint: {path}"}
 
 
+def _resolve_route(raw_path: str) -> str:
+    parsed = urlparse(raw_path)
+    params = parse_qs(parsed.query)
+    if "route" in params and params["route"]:
+        return params["route"][0]
+    return parsed.path
+
+
 class handler(BaseHTTPRequestHandler):
     """Vercel Python serverless entrypoint."""
 
@@ -108,13 +117,13 @@ class handler(BaseHTTPRequestHandler):
         self.wfile.write(raw)
 
     def do_GET(self) -> None:
-        if self.path.split("?")[0] == "/api/health":
+        if _resolve_route(self.path) == "/api/health":
             self._send_json(200, {"ok": True})
             return
         self._send_json(404, {"error": "Not found"})
 
     def do_POST(self) -> None:
-        route = self.path.split("?")[0]
+        route = _resolve_route(self.path)
         length = int(self.headers.get("Content-Length", "0") or "0")
         raw_body = self.rfile.read(length) if length > 0 else b"{}"
         try:
