@@ -1,0 +1,10 @@
+# Exclude local-only files and Streamlit entrypoint from Vercel deployment
+.venv/
+.env
+.pytest_cache/
+__pycache__/
+src/app.py
+tests/
+report/
+data/
+implementation_plan.md

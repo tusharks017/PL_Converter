@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>English ↔ Propositional Logic Converter</title>
+  <style>
+    :root {
+      --bg: #0f1117;
+      --surface: #1a1d27;
+      --border: #2c3142;
+      --text: #eef1f7;
+      --muted: #9aa4b8;
+      --accent: #ff4b4b;
+      --accent-hover: #e03e3e;
+      --ok-bg: rgba(34, 197, 94, 0.14);
+      --ok-text: #86efac;
+      --warn-bg: rgba(234, 179, 8, 0.15);
+      --warn-text: #fde047;
+      --err-bg: rgba(239, 68, 68, 0.15);
+      --err-text: #fca5a5;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+    .container {
+      max-width: 780px;
+      margin: 2.5rem auto;
+      padding: 0 1.25rem;
+    }
+    h1 { margin: 0 0 0.35rem; font-size: 1.85rem; }
+    .subtitle { color: var(--muted); font-size: 0.9rem; margin-bottom: 1.5rem; }
+    .tabs {
+      display: flex;
+      gap: 0.5rem;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 1.5rem;
+    }
+    .tab-btn {
+      background: none;
+      border: none;
+      border-bottom: 2px solid transparent;
+      color: var(--muted);
+      padding: 0.65rem 1rem;
+      font-size: 0.98rem;
+      cursor: pointer;
+      font-weight: 600;
+    }
+    .tab-btn.active {
+      color: var(--text);
+      border-bottom-color: var(--accent);
+    }
+    .panel { display: none; }
+    .panel.active { display: block; }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.25rem;
+      margin-bottom: 1.25rem;
+    }
+    label.field-label {
+      display: block;
+      font-size: 0.9rem;
+      color: var(--muted);
+      margin-bottom: 0.4rem;
+    }
+    .radio-row {
+      display: flex;
+      gap: 1.25rem;
+      margin-bottom: 1rem;
+      font-size: 0.95rem;
+    }
+    .radio-row label { display: flex; align-items: center; gap: 0.4rem; cursor: pointer; }
+    input[type="text"] {
+      width: 100%;
+      background: var(--bg);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.65rem 0.8rem;
+      font-size: 0.98rem;
+      margin-bottom: 0.9rem;
+    }
+    input[type="text"]:focus { outline: 1px solid var(--accent); }
+    button.primary {
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      padding: 0.6rem 1.15rem;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    button.primary:hover { background: var(--accent-hover); }
+    button.primary:disabled { opacity: 0.6; cursor: wait; }
+    .prop-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 0.75rem;
+      margin-bottom: 0.6rem;
+    }
+    .banner {
+      border-radius: 8px;
+      padding: 0.8rem 1rem;
+      margin-top: 1rem;
+      font-size: 0.94rem;
+    }
+    .banner.ok { background: var(--ok-bg); color: var(--ok-text); }
+    .banner.warn { background: var(--warn-bg); color: var(--warn-text); }
+    .banner.err { background: var(--err-bg); color: var(--err-text); }
+    pre.expr {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.75rem 0.95rem;
+      font-size: 1.05rem;
+      overflow-x: auto;
+      margin: 0.35rem 0 1rem;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 0.4rem 0 1rem;
+      font-size: 0.92rem;
+    }
+    th, td {
+      border: 1px solid var(--border);
+      padding: 0.45rem 0.65rem;
+      text-align: left;
+    }
+    th { background: rgba(255, 255, 255, 0.04); color: var(--muted); }
+    h3 { font-size: 0.95rem; color: var(--muted); margin: 0.9rem 0 0.3rem; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>English ↔ Propositional Logic Converter</h1>
+    <div class="subtitle">
+      Operators: ¬ (~), ∧ (&amp;), ∨ (|), → (-&gt;), ↔ (&lt;-&gt;) · Precedence: ¬ &gt; ∧ &gt; ∨ &gt; → &gt; ↔
+    </div>
+
+    <div class="tabs">
+      <button class="tab-btn active" data-tab="e2l">English → Logic</button>
+      <button class="tab-btn" data-tab="l2e">Logic → English</button>
+    </div>
+
+    <section id="tab-e2l" class="panel active">
+      <div class="card">
+        <label class="field-label">Conversion method</label>
+        <div class="radio-row">
+          <label><input type="radio" name="e2l_method" value="rule_based" checked /> Rule-based</label>
+          <label><input type="radio" name="e2l_method" value="gemini" /> Gemini</label>
+        </div>
+        <label class="field-label" for="e2l_input">Enter an English statement</label>
+        <input id="e2l_input" type="text" value="If it rains, then the match is cancelled." />
+        <button id="e2l_btn" class="primary">Convert to Logic</button>
+        <div id="e2l_output"></div>
+      </div>
+    </section>
+
+    <section id="tab-l2e" class="panel">
+      <div class="card">
+        <label class="field-label">Conversion method</label>
+        <div class="radio-row">
+          <label><input type="radio" name="l2e_method" value="template" checked /> Rule-based (Template)</label>
+          <label><input type="radio" name="l2e_method" value="gemini" /> Gemini</label>
+        </div>
+        <label class="field-label" for="l2e_expr">
+          Enter a propositional logic expression (supports ¬ ∧ ∨ → ↔ and ~ &amp; | -&gt; &lt;-&gt;)
+        </label>
+        <input id="l2e_expr" type="text" value="(P ∧ Q) → R" />
+        <div id="l2e_var_error"></div>
+        <div id="l2e_props" class="prop-grid"></div>
+        <button id="l2e_btn" class="primary">Convert to English</button>
+        <div id="l2e_output"></div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    const tabs = document.querySelectorAll(".tab-btn");
+    tabs.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        tabs.forEach((b) => b.classList.remove("active"));
+        document.querySelectorAll(".panel").forEach((p) => p.classList.remove("active"));
+        btn.classList.add("active");
+        document.getElementById("tab-" + btn.dataset.tab).classList.add("active");
+      });
+    });
+
+    function esc(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function renderDetails(data, includeEnglish) {
+      let html = "";
+      if (includeEnglish && data.english) {
+        html += `<div class="banner ok"><strong>English:</strong> ${esc(data.english)}</div>`;
+      }
+      html += `<h3>Expression</h3><pre class="expr">${esc(data.expression)}</pre>`;
+      const ops = data.operators && data.operators.length ? data.operators.join(", ") : "None (atomic proposition)";
+      html += `<h3>Operators used</h3><div>${esc(ops)}</div>`;
+
+      const props = data.propositions || {};
+      const entries = Object.entries(props);
+      html += `<h3>Atomic propositions</h3>`;
+      if (entries.length) {
+        html += `<table><thead><tr><th>Symbol</th><th>Meaning</th></tr></thead><tbody>`;
+        for (const [sym, meaning] of entries) {
+          html += `<tr><td><strong>${esc(sym)}</strong></td><td>${esc(meaning)}</td></tr>`;
+        }
+        html += `</tbody></table>`;
+      } else {
+        html += `<div>No atomic propositions.</div>`;
+      }
+
+      const rows = data.truth_table || [];
+      if (rows.length) {
+        const cols = Object.keys(rows[0]);
+        html += `<h3>Truth table</h3><table><thead><tr>`;
+        for (const c of cols) html += `<th>${esc(c)}</th>`;
+        html += `</tr></thead><tbody>`;
+        for (const r of rows) {
+          html += `<tr>`;
+          for (const c of cols) html += `<td>${r[c] ? "T" : "F"}</td>`;
+          html += `</tr>`;
+        }
+        html += `</tbody></table>`;
+      }
+      return html;
+    }
+
+    async function postJson(url, body) {
+      const res = await fetch(url, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(body),
+      });
+      const data = await res.json();
+      return { ok: res.ok, data };
+    }
+
+    document.getElementById("e2l_btn").addEventListener("click", async () => {
+      const btn = document.getElementById("e2l_btn");
+      const out = document.getElementById("e2l_output");
+      const sentence = document.getElementById("e2l_input").value;
+      const method = document.querySelector('input[name="e2l_method"]:checked').value;
+      btn.disabled = true;
+      out.innerHTML = "";
+      try {
+        const { ok, data } = await postJson("/api/english-to-logic", { sentence, method });
+        if (!ok) {
+          out.innerHTML = `<div class="banner err">${esc(data.error || "Conversion failed.")}</div>`;
+        } else if (data.unsupported) {
+          out.innerHTML = `<div class="banner warn">${esc(data.message)}</div>`;
+        } else {
+          out.innerHTML = renderDetails(data, false);
+        }
+      } catch (err) {
+        out.innerHTML = `<div class="banner err">Network error: ${esc(err.message)}</div>`;
+      } finally {
+        btn.disabled = false;
+      }
+    });
+
+    let currentVars = [];
+    async function refreshVariables() {
+      const expr = document.getElementById("l2e_expr").value;
+      const errBox = document.getElementById("l2e_var_error");
+      const propsBox = document.getElementById("l2e_props");
+      const prev = {};
+      for (const v of currentVars) {
+        const el = document.getElementById("prop_" + v);
+        if (el) prev[v] = el.value;
+      }
+      const { ok, data } = await postJson("/api/variables", { expression: expr });
+      if (!ok) {
+        errBox.innerHTML = `<div class="banner err">${esc(data.error)}</div>`;
+        propsBox.innerHTML = "";
+        currentVars = [];
+        return;
+      }
+      errBox.innerHTML = "";
+      currentVars = data.variables || [];
+      propsBox.innerHTML = currentVars
+        .map(
+          (v) => `<div>
+            <label class="field-label" for="prop_${esc(v)}">Meaning of ${esc(v)}</label>
+            <input id="prop_${esc(v)}" type="text" value="${esc(prev[v] ?? ("proposition " + v))}" />
+          </div>`
+        )
+        .join("");
+    }
+
+    document.getElementById("l2e_expr").addEventListener("input", refreshVariables);
+    refreshVariables();
+
+    document.getElementById("l2e_btn").addEventListener("click", async () => {
+      const btn = document.getElementById("l2e_btn");
+      const out = document.getElementById("l2e_output");
+      const expression = document.getElementById("l2e_expr").value;
+      const method = document.querySelector('input[name="l2e_method"]:checked').value;
+      const propositions = {};
+      for (const v of currentVars) {
+        const el = document.getElementById("prop_" + v);
+        propositions[v] = el ? el.value : "";
+      }
+      btn.disabled = true;
+      out.innerHTML = "";
+      try {
+        const { ok, data } = await postJson("/api/logic-to-english", {
+          expression,
+          propositions,
+          method,
+        });
+        if (!ok) {
+          out.innerHTML = `<div class="banner err">${esc(data.error || "Conversion failed.")}</div>`;
+        } else {
+          out.innerHTML = renderDetails(data, true);
+        }
+      } catch (err) {
+        out.innerHTML = `<div class="banner err">Network error: ${esc(err.message)}</div>`;
+      } finally {
+        btn.disabled = false;
+      }
+    });
+  </script>
+</body>
+</html>

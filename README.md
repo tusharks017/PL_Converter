@@ -46,7 +46,10 @@ AI Assignment 19 (Batch 13) — Bidirectional converter between English statemen
 
    ```bash
    pip install -r requirements.txt
+   pip install -r requirements-streamlit.txt   # required for local Streamlit UI
    ```
+
+   *(Keeping `streamlit` in `requirements-streamlit.txt` keeps `requirements.txt` under Vercel's 250 MB serverless limit.)*
 
 3. **Configure environment variables (optional for offline mode, required for Gemini API; never commit `.env`):**
 
